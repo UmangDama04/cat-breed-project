@@ -1,0 +1,305 @@
+/* Cat Breed Explorer Custom Styling */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --bg-color: #fdfbf7;
+  --primary-accent: #ea580c;
+  --primary-hover: #c2410c;
+  --secondary-accent: #4f46e5;
+  --secondary-hover: #4338ca;
+  --success-accent: #059669;
+  --border-color: #fed7aa;
+  --card-bg: #ffffff;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+  --bento-radius: 24px;
+  --shadow-soft: 0 10px 25px -5px rgba(234, 88, 12, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 20px 30px -10px rgba(234, 88, 12, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Custom Navbar */
+.custom-navbar {
+  background-color: rgba(253, 251, 247, 0.9) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--primary-accent) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #4b5563 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-accent) !important;
+  background-color: #fff7ed;
+}
+
+/* Bento Card Styling */
+.bento-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--bento-radius);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: #fdba74;
+}
+
+/* Accent Gradients & Badges */
+.bg-primary-subtle-custom {
+  background-color: #fff7ed;
+  color: var(--primary-accent);
+}
+
+.bg-secondary-subtle-custom {
+  background-color: #eeef2e1a;
+  color: var(--secondary-accent);
+}
+
+.badge-origin {
+  background-color: #fff7ed;
+  color: var(--primary-accent);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.35em 0.75em;
+}
+
+.badge-temperament {
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  margin-right: 4px;
+  margin-bottom: 4px;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Custom Buttons */
+.btn-primary-custom {
+  background-color: var(--primary-accent);
+  color: white;
+  border: none;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--primary-hover);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-secondary-custom {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary-custom:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.btn-outline-primary-custom {
+  border: 1.5px solid var(--primary-accent);
+  color: var(--primary-accent);
+  font-weight: 600;
+  border-radius: 12px;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-primary-custom:hover {
+  background-color: var(--primary-accent);
+  color: white;
+}
+
+/* Breed Card Image */
+.breed-card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}
+
+.breed-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.bento-card:hover .breed-card-img {
+  transform: scale(1.04);
+}
+
+/* Progress Bar Overrides */
+.progress {
+  height: 10px;
+  border-radius: 10px;
+  background-color: #f3f4f6;
+}
+
+.progress-bar-primary {
+  background-color: var(--primary-accent);
+}
+
+.progress-bar-secondary {
+  background-color: var(--secondary-accent);
+}
+
+.progress-bar-success {
+  background-color: var(--success-accent);
+}
+
+/* Bento Hero Grid Layout */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.bento-hero-main {
+  grid-column: span 8;
+}
+
+.bento-hero-side {
+  grid-column: span 4;
+}
+
+@media (max-width: 991px) {
+  .bento-hero-main {
+    grid-column: span 12;
+  }
+  .bento-hero-side {
+    grid-column: span 12;
+  }
+}
+
+/* Stat Card Icon Wrapper */
+.stat-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Modal Styling */
+.custom-modal-content {
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+/* Footer Styling */
+.custom-footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-color);
+  padding: 2.5rem 0 1.5rem 0;
+  margin-top: 4rem;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--primary-accent);
+}
+
+/* Table styling for comparison */
+.comparison-table {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.comparison-table th {
+  background-color: #fff7ed;
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+.comparison-table td, .comparison-table th {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+/* SDG Badge */
+.sdg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sdg-4 {
+  background-color: #e0283b;
+  color: white;
+}
+
+.sdg-15 {
+  background-color: #56c02b;
+  color: white;
+}
